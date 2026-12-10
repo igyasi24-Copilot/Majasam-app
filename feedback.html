@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://majasam.com/feedback.html">
+  <link rel="icon" href="favicon.png">
+  <title>Help &amp; feedback - MajaSam</title>
+  <!-- Dec 10, 2026: backup for the app's Help & feedback buttons when the Mail app is missing.
+       Posts to the server's /feedback route (saved for 180 days, pushed to the owner). -->
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, sans-serif; background: #0a0e17; color: #eef0f7; margin: 0; min-height: 100vh; padding: 32px 20px; }
+    main { max-width: 480px; margin: 0 auto; }
+    h1 { font-size: 1.7rem; margin: 0 0 8px; }
+    .lead { color: #b9c0d4; line-height: 1.55; margin: 0 0 24px; }
+    .kinds { display: flex; gap: 8px; margin-bottom: 20px; }
+    .kinds label { flex: 1; }
+    .kinds input { position: absolute; opacity: 0; pointer-events: none; }
+    .kinds span { display: block; text-align: center; padding: 12px 6px; border-radius: 12px; background: #161c2b; border: 2px solid #232b3f; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .kinds input:checked + span { border-color: #2f6bff; background: #17244a; }
+    .kinds input:focus-visible + span { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+    label.field { display: block; font-weight: 600; font-size: 0.95rem; margin: 0 0 6px; }
+    input[type=email], textarea { width: 100%; font: inherit; font-size: 1rem; color: #eef0f7; background: #161c2b; border: 1px solid #2a3348; border-radius: 12px; padding: 13px 14px; margin-bottom: 18px; }
+    textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus { outline: 2px solid #2f6bff; border-color: transparent; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .version { font-size: 0.85rem; color: #7f8aa3; margin: -8px 0 18px; }
+    button { width: 100%; font: inherit; font-weight: 700; font-size: 1.05rem; color: #fff; background: #2f6bff; border: 0; border-radius: 14px; padding: 15px; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .error { color: #ff8a8a; margin: 14px 0 0; min-height: 1.2em; line-height: 1.45; }
+    .note { margin-top: 24px; color: #7f8aa3; font-size: 0.88rem; line-height: 1.55; }
+    .note a { color: #8fb0ff; }
+    .done { text-align: center; padding-top: 40px; }
+    .done .check { width: 84px; height: 84px; border-radius: 50%; background: rgba(47,181,107,0.18); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 44px; color: #2fb56b; }
+    .done p { color: #b9c0d4; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="form" novalidate>
+      <h1>Help &amp; feedback</h1>
+      <p class="lead">Tell us what you need. We read every message and reply by email.</p>
+
+      <div class="kinds" role="radiogroup" aria-label="What is this about?">
+        <label><input type="radio" name="kind" value="support" checked><span>Get help</span></label>
+        <label><input type="radio" name="kind" value="bug"><span>Report a bug</span></label>
+        <label><input type="radio" name="kind" value="idea"><span>Suggest an idea</span></label>
+      </div>
+
+      <label class="field" for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com">
+
+      <label class="field" for="message" id="message-label">How can we help?</label>
+      <textarea id="message" name="message" required maxlength="5000"></textarea>
+      <p class="version" id="version" hidden></p>
+
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button type="submit" id="send">Send</button>
+      <p class="error" id="error" role="alert"></p>
+
+      <p class="note">We use your email only to answer you, and delete your message after 180 days. See our <a href="privacy-policy.html">privacy policy</a>. You can also email <a href="mailto:support@majasam.com">support@majasam.com</a>.</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="check" aria-hidden="true">&#10003;</div>
+      <h1>Thanks, we got it</h1>
+      <p>We'll reply to <strong id="done-email"></strong>, usually within a day or two.</p>
+      <p><a href="majasam://" style="color:#8fb0ff">Back to MajaSam</a></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var API = "https://vaultguard-server.onrender.com/feedback";
+      var started = Date.now();
+      var params = new URLSearchParams(location.search);
+      var form = document.getElementById("form");
+      var msg = document.getElementById("message");
+      var label = document.getElementById("message-label");
+      var err = document.getElementById("error");
+      var send = document.getElementById("send");
+      var appInfo = (params.get("v") || "").slice(0, 200);
+
+      var prompts = {
+        support: { label: "How can we help?", placeholder: "" },
+        bug: { label: "What went wrong?", placeholder: "What happened:\n\nWhat you expected:\n\nSteps to make it happen again:\n1.\n2." },
+        idea: { label: "Your idea", placeholder: "What would you like MajaSam to do, and what would it help you with?" }
+      };
+      function setKind(k) {
+        var p = prompts[k] || prompts.support;
+        label.textContent = p.label;
+        msg.placeholder = p.placeholder;
+      }
+      var kind = params.get("kind");
+      if (prompts[kind]) form.querySelector('input[value="' + kind + '"]').checked = true;
+      setKind(form.kind.value);
+      form.addEventListener("change", function (e) { if (e.target.name === "kind") setKind(e.target.value); });
+
+      if (appInfo) {
+        var v = document.getElementById("version");
+        v.textContent = "Sent with: " + appInfo;
+        v.hidden = false;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        err.textContent = "";
+        var email = form.email.value.trim();
+        var message = msg.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Please enter a valid email address so we can reply."; form.email.focus(); return; }
+        if (message.length < 5) { err.textContent = "Please write a few words about what you need."; msg.focus(); return; }
+        send.disabled = true;
+        send.textContent = "Sending…";
+        fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: form.kind.value, email: email, message: message, appInfo: appInfo, website: form.website.value, started: started })
+        }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (data) {
+            if (data && data.ok) {
+              document.getElementById("done-email").textContent = email;
+              form.hidden = true;
+              document.getElementById("done").hidden = false;
+              window.scrollTo(0, 0);
+            } else {
+              err.textContent = (data && data.error) || "Your message didn't go through. Please try again or email support@majasam.com.";
+            }
+          })
+          .catch(function () { err.textContent = "No connection. Please try again, or email support@majasam.com."; })
+          .then(function () { send.disabled = false; send.textContent = "Send"; });
+      });
+    })();
+  </script>
+</body>
+</html>
