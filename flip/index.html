@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipTally – know your real profit on every flip</title>
+  <meta name="description" content="An app for resellers: check what an item sells for before you buy, snap the receipt, and see your real profit after eBay, Poshmark and Mercari fees. Join the waitlist.">
+  <link rel="canonical" href="https://majasam.com/flip/">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:title" content="FlipTally – know your real profit on every flip">
+  <meta property="og:description" content="Check before you buy. Snap the receipt. See what you actually made after fees and shipping.">
+  <meta property="og:url" content="https://majasam.com/flip/">
+  <!-- Dec 17, 2026: one-week demand test for a reseller app (working name FlipTally).
+       Sign-ups post to the server's existing /feedback route as kind "idea" with appInfo "FlipTally waitlist",
+       so they are saved in feedback_messages (180 days) and pushed to the owner. No server change. -->
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1110; color: #eef3f1; margin: 0; line-height: 1.5; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+    .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #3ddc97; background: rgba(61,220,151,0.12); padding: 6px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 16px 0 14px; }
+    .lead { font-size: 1.15rem; color: #b8c7c1; margin: 0 0 28px; max-width: 620px; }
+    .cta { display: inline-block; background: #3ddc97; color: #062016; font-weight: 800; text-decoration: none; padding: 14px 22px; border-radius: 14px; }
+    .example { margin: 36px 0; background: #121b19; border: 1px solid #1f2d29; border-radius: 18px; padding: 20px; }
+    .example h2 { font-size: 1rem; margin: 0 0 12px; color: #b8c7c1; font-weight: 600; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #24342f; }
+    .row:last-child { border-bottom: 0; font-weight: 800; font-size: 1.1rem; color: #3ddc97; }
+    .row span:last-child { font-variant-numeric: tabular-nums; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 36px 0; }
+    .card { background: #121b19; border: 1px solid #1f2d29; border-radius: 16px; padding: 18px; }
+    .card b { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { margin: 0; color: #b8c7c1; font-size: 0.97rem; }
+    form { background: #121b19; border: 1px solid #1f2d29; border-radius: 18px; padding: 24px; margin-top: 40px; }
+    form h2 { margin: 0 0 6px; }
+    form .sub { color: #b8c7c1; margin: 0 0 20px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+    legend { font-weight: 700; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; background: #18231f; border: 2px solid #24342f; cursor: pointer; font-size: 0.95rem; }
+    .chips input:checked + span { border-color: #3ddc97; background: #143327; }
+    .chips input:focus-visible + span { outline: 2px solid #8ff0c4; outline-offset: 2px; }
+    label.field { display: block; font-weight: 700; margin-bottom: 8px; }
+    input[type=email] { width: 100%; font: inherit; font-size: 1rem; color: #eef3f1; background: #18231f; border: 1px solid #2a3b35; border-radius: 12px; padding: 13px 14px; margin-bottom: 20px; }
+    input[type=email]:focus { outline: 2px solid #3ddc97; border-color: transparent; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    button { width: 100%; font: inherit; font-weight: 800; font-size: 1.05rem; color: #062016; background: #3ddc97; border: 0; border-radius: 14px; padding: 15px; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .error { color: #ff9a9a; min-height: 1.2em; margin: 12px 0 0; }
+    .note { color: #87968f; font-size: 0.88rem; margin-top: 14px; }
+    .done { text-align: center; padding: 20px 0; }
+    .done .check { width: 76px; height: 76px; border-radius: 50%; background: rgba(61,220,151,0.15); color: #3ddc97; font-size: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    footer { color: #6f7f78; font-size: 0.85rem; margin-top: 40px; text-align: center; }
+    footer a { color: #8ff0c4; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">Coming soon · for resellers</span>
+  <h1>Know your real profit on every flip.</h1>
+  <p class="lead">Snap an item to see what it actually sells for. Snap the receipt to log what you paid. When it sells, FlipTally takes out the platform fees and shipping, so you see what you really made.</p>
+  <a class="cta" href="#waitlist">Join the waitlist</a>
+
+  <div class="example" aria-label="Example of one sale">
+    <h2>One sale, the honest math</h2>
+    <div class="row"><span>Sold on eBay</span><span>$48.00</span></div>
+    <div class="row"><span>Paid at the thrift store</span><span>−$6.00</span></div>
+    <div class="row"><span>Platform fees</span><span>−$6.76</span></div>
+    <div class="row"><span>Shipping label</span><span>−$9.10</span></div>
+    <div class="row"><span>You actually made</span><span>$26.14</span></div>
+  </div>
+
+  <div class="features">
+    <div class="card"><b>Check before you buy</b><p>Point your camera at an item in the store and see what it has recently sold for.</p></div>
+    <div class="card"><b>Log your cost in a snap</b><p>Photograph the receipt. The price, store and date are filled in for you.</p></div>
+    <div class="card"><b>Real profit, every month</b><p>Profit per item and per month across eBay, Poshmark, Mercari and more, plus what's been sitting too long.</p></div>
+    <div class="card"><b>Ready at tax time</b><p>Your costs and sales in one export, instead of a year of loose receipts.</p></div>
+  </div>
+
+  <form id="waitlist" novalidate>
+    <div id="form-body">
+      <h2>Get early access</h2>
+      <p class="sub">We're deciding what to build first. Three quick taps and your email.</p>
+
+      <fieldset>
+        <legend>Where do you sell?</legend>
+        <div class="chips" id="where">
+          <label><input type="checkbox" value="eBay"><span>eBay</span></label>
+          <label><input type="checkbox" value="Poshmark"><span>Poshmark</span></label>
+          <label><input type="checkbox" value="Mercari"><span>Mercari</span></label>
+          <label><input type="checkbox" value="Depop"><span>Depop</span></label>
+          <label><input type="checkbox" value="Facebook Marketplace"><span>Facebook Marketplace</span></label>
+          <label><input type="checkbox" value="Whatnot"><span>Whatnot</span></label>
+          <label><input type="checkbox" value="Other"><span>Other</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How do you track your profit today?</legend>
+        <div class="chips">
+          <label><input type="radio" name="track" value="Spreadsheet"><span>Spreadsheet</span></label>
+          <label><input type="radio" name="track" value="An app"><span>An app</span></label>
+          <label><input type="radio" name="track" value="Notes or paper"><span>Notes or paper</span></label>
+          <label><input type="radio" name="track" value="I don't"><span>I don't</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Would you pay $5 a month if it saved you an hour a week?</legend>
+        <div class="chips">
+          <label><input type="radio" name="pay" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="pay" value="Maybe"><span>Maybe</span></label>
+          <label><input type="radio" name="pay" value="No"><span>No</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field" for="email">Your email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button type="submit" id="send">Join the waitlist</button>
+      <p class="error" id="error" role="alert"></p>
+      <p class="note">We'll only email you about FlipTally's launch. No spam, and we never sell your email.</p>
+    </div>
+    <div class="done" id="done" hidden>
+      <div class="check">✓</div>
+      <h2>You're on the list.</h2>
+      <p>We'll email you when early access opens. Thanks for helping us decide what to build.</p>
+    </div>
+  </form>
+
+  <footer>FlipTally is being built by <a href="/">MajaSam LLC</a>.</footer>
+</main>
+<script>
+  (function () {
+    var API = "https://vaultguard-server.onrender.com/feedback";
+    var started = Date.now();
+    var src = new URLSearchParams(location.search).get("src") || "direct";
+    src = src.replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "direct";
+    var form = document.getElementById("waitlist");
+    var err = document.getElementById("error");
+    var send = document.getElementById("send");
+
+    function picked(selector) {
+      return Array.prototype.map.call(form.querySelectorAll(selector + ":checked"), function (i) { return i.value; });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.textContent = "";
+      var email = form.email.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Please enter a valid email address."; form.email.focus(); return; }
+      var where = picked("#where input");
+      var track = picked('input[name="track"]')[0] || "not answered";
+      var pay = picked('input[name="pay"]')[0] || "not answered";
+      var message = "[FlipTally waitlist]\nSells on: " + (where.length ? where.join(", ") : "not answered") +
+        "\nTracks profit with: " + track + "\nWould pay $5/mo: " + pay + "\nCame from: " + src;
+      send.disabled = true;
+      send.textContent = "Joining…";
+      fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "idea", email: email, message: message, appInfo: "FlipTally waitlist (" + src + ")", website: form.website.value, started: started })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (data) {
+          if (data && data.ok) {
+            document.getElementById("form-body").hidden = true;
+            document.getElementById("done").hidden = false;
+          } else {
+            err.textContent = (data && data.error) || "That didn't go through. Please try again.";
+          }
+        })
+        .catch(function () { err.textContent = "No connection. Please try again."; })
+        .then(function () { send.disabled = false; send.textContent = "Join the waitlist"; });
+    });
+  })();
+</script>
+</body>
+</html>
