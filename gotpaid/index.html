@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://majasam.com/gotpaid/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B18">
+  <link rel="icon" type="image/png" href="/gotpaid/icon.png">
+  <link rel="apple-touch-icon" href="/gotpaid/icon.png">
+  <title>Got Paid? Check your paycheck against your hours</title>
+  <meta name="description" content="Got Paid? checks your pay stub against the hours you worked and shows any gap in dollars. No ads, no account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://majasam.com/gotpaid/">
+  <meta property="og:title" content="Got Paid? Were you paid right?">
+  <meta property="og:description" content="Checks your pay stub against the hours you worked and shows any gap in dollars.">
+  <meta property="og:image" content="https://majasam.com/gotpaid/icon.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Sora:wght@400;500;600;700;800;900&display=swap">
+  <style>
+    /* The MajaSam site's look (dark, glows, pills, cards), with Got Paid?'s blue and green in place of gold and pink. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --bg: #080B18; --surface: #0D1122; --card: #10152a; --border: #20273d;
+      --text: #F0EEF8; --sub: #a3adc0; --blue: #6ea6ff; --fill: #2563eb; --red: #b3261e;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { background: var(--bg); color: var(--text); font-family: 'Sora', system-ui, -apple-system, sans-serif; line-height: 1.65; overflow-x: hidden; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+    nav { position: sticky; top: 0; z-index: 10; height: 64px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(8,11,24,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.3px; color: var(--text); white-space: nowrap; }
+    .logo:hover { text-decoration: none; }
+    .logo img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+    .links { display: flex; gap: 26px; list-style: none; }
+    .links a { color: var(--sub); font-size: 14px; font-weight: 500; }
+    .links a:hover { color: var(--text); text-decoration: none; }
+    .soon { background: var(--fill); color: #fff; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+
+    .hero { position: relative; padding: 72px 24px 88px; overflow: hidden; background:
+      radial-gradient(ellipse 55% 60% at 82% 18%, rgba(47,123,255,.30), transparent 70%),
+      radial-gradient(ellipse 48% 55% at 6% 6%, rgba(52,211,153,.17), transparent 70%),
+      radial-gradient(ellipse 45% 45% at 60% 98%, rgba(124,92,255,.20), transparent 70%); }
+    .hero-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; background: #101f3d; border: 1px solid #28508f; border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 13px; color: #b5d0ff; margin-bottom: 26px; }
+    .tag b { background: var(--fill); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; }
+    h1 { font-size: clamp(2.7rem, 5.6vw, 4.3rem); font-weight: 900; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; }
+    .grad { display: inline-block; padding-bottom: .08em; background: linear-gradient(90deg, #4f94ff, #34D399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(15px, 1.6vw, 18px); color: #b9c1d1; max-width: 500px; margin-bottom: 28px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 14px; font-size: 15px; font-weight: 700; color: var(--text); }
+    .btn-main { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; box-shadow: 0 10px 30px rgba(37,99,235,.35); }
+    .btn-line { border: 1.5px solid #3a425a; background: rgba(255,255,255,.04); }
+    .btn-line:hover { text-decoration: none; border-color: var(--blue); }
+    .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 500px; list-style: none; }
+    .pills li { display: flex; align-items: center; gap: 10px; background: color-mix(in srgb, var(--c) 10%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .pills li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); flex-shrink: 0; }
+
+    .stage { position: relative; max-width: 440px; width: 100%; margin: 0 auto; padding: 46px 0 56px; }
+    .stub { transform: rotate(-2deg); filter: drop-shadow(0 30px 50px rgba(0,0,0,.55)); }
+    .paper { position: relative; background: #fff; color: #0d1422; border-radius: 10px 10px 0 0; padding: 26px 26px 30px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 16px; }
+    .paper-top { display: flex; align-items: center; justify-content: space-between; font-family: 'Sora', system-ui, sans-serif; margin-bottom: 10px; }
+    .paper-top strong { font-size: 19px; font-weight: 800; letter-spacing: -.3px; }
+    .paper-top span { background: #e3edff; color: #1b4fb8; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 3px 10px; border-radius: 6px; }
+    .row { display: grid; grid-template-columns: 1fr 88px 88px; padding: 4px 0; }
+    .row > :not(:first-child) { text-align: right; }
+    .row.head { font-size: 12px; letter-spacing: 1.2px; color: #596173; }
+    .row.total { border-top: 2px solid #0d1422; margin-top: 6px; padding-top: 9px; font-weight: 700; }
+    .short { color: var(--red); font-weight: 700; }
+    .stamp { width: max-content; margin: 24px auto 16px; padding: 8px 22px; border: 4px solid var(--red); border-radius: 6px; color: var(--red); text-align: center; font-weight: 700; transform: rotate(-6deg); }
+    .stamp span { display: block; font-size: 20px; letter-spacing: 2px; line-height: 1.3; }
+    .stamp b { display: block; font-size: 31px; line-height: 1.15; }
+    .tear { height: 8px; margin-top: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M0 0h14L7 7z' fill='%23fff'/%3E%3C/svg%3E") repeat-x; }
+    .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; background: rgba(13,17,34,.94); border: 1px solid #333c59; border-radius: 16px; padding: 10px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.45); font-size: 12px; line-height: 1.4; }
+    .chip b { display: block; font-size: 14px; }
+    .chip small { font-size: 12px; color: var(--sub); }
+    .chip i { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; }
+    .chip svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .chip-a { left: -22px; top: 0; }
+    .chip-b { right: -14px; bottom: 0; }
+    /* The script at the end adds .wait, then .go once the stub is on screen. Without it, the finished stub simply shows. */
+    .wait .fill, .wait .stamp, .wait .chip { opacity: 0; }
+    .go .fill, .go .chip { animation: fill .35s ease-out both; }
+    .go .f1 { animation-delay: .4s; } .go .f2 { animation-delay: .82s; } .go .f3 { animation-delay: 1.24s; }
+    .go .stamp { animation: stamp .24s ease-in 1.95s both; }
+    .go .chip-a { animation-delay: 2.4s; } .go .chip-b { animation-delay: 2.65s; }
+    @keyframes fill { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes stamp { from { opacity: 0; transform: rotate(-15deg) scale(1.6); } 45% { opacity: 1; } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+    section.block { padding: 76px 24px; }
+    .alt { background: var(--surface); }
+    .in { max-width: 1060px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; margin-bottom: 14px; }
+    .sub { font-size: 16px; color: var(--sub); max-width: 640px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+    .card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--sub); }
+    .card .step { color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; margin-bottom: 10px; }
+    .price { font-size: 38px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.3; }
+    .price small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sub); }
+    .card ul { list-style: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .card li { font-size: 14px; color: #c5ccd9; padding: 4px 0 4px 24px; position: relative; }
+    .card li::before { content: '✓'; position: absolute; left: 0; color: #34D399; font-weight: 700; }
+    .best { border-color: #4f94ff; }
+    .best .flag { position: absolute; top: -12px; left: 20px; background: var(--fill); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 3px 12px; border-radius: 999px; }
+    .fine { font-size: 13px; color: var(--sub); margin-top: 18px; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
+    summary { cursor: pointer; padding: 16px 20px; font-size: 15px; font-weight: 600; }
+    details p { padding: 0 20px 18px; font-size: 14.5px; color: var(--sub); }
+    .help { text-align: center; }
+    .help .sub { margin: 0 auto 24px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 24px 40px; text-align: center; font-size: 13.5px; color: var(--sub); }
+    footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-bottom: 14px; }
+    footer a { color: #c5ccd9; }
+
+    @media (max-width: 900px) {
+      .hero { padding: 44px 20px 60px; }
+      .hero-in { grid-template-columns: 1fr; gap: 28px; }
+      .copy { text-align: center; }
+      .lead, .pills { margin-left: auto; margin-right: auto; }
+      .ctas { justify-content: center; }
+      .pills li { text-align: left; }
+      .links { display: none; }
+      .chip-a { left: -4px; } .chip-b { right: -4px; }
+      section.block { padding: 56px 20px; }
+    }
+    @media (max-width: 420px) {
+      .paper { padding: 24px 18px 26px; font-size: 14.5px; }
+      .row { grid-template-columns: 1fr 78px 78px; }
+      .pills li { font-size: 12.5px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="logo" href="/gotpaid/"><img src="/gotpaid/icon.png" alt="" width="34" height="34">Got Paid?</a>
+  <ul class="links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+  <!-- At launch: make this and .btn-main links to the App Store page, and change the wording to Download. -->
+  <span class="soon">Coming soon</span>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <div class="copy">
+      <div class="tag"><b>SOON</b>Coming to the App Store</div>
+      <h1>Were you <span class="grad">paid right?</span></h1>
+      <p class="lead">Got Paid? checks your pay stub against the hours you worked and shows any gap in dollars.</p>
+      <div class="ctas">
+        <span class="btn btn-main">Coming soon to the App Store</span>
+        <a class="btn btn-line" href="#how">See how it works &rarr;</a>
+      </div>
+      <ul class="pills">
+        <li style="--c:#60A5FA">Pay stub check</li>
+        <li style="--c:#34D399">Clock in and out</li>
+        <li style="--c:#F5A623">Overtime and extra pay</li>
+        <li style="--c:#A78BFA">Take-home forecast</li>
+        <li style="--c:#F472B6">Payday check</li>
+        <li style="--c:#2DD4BF">Private by design</li>
+      </ul>
+    </div>
+
+    <!-- The example from the app's first screen: 38.5 hours at $17.50, the stub pays 36. -->
+    <div class="stage" role="img" aria-label="Example pay stub. You worked 38.5 hours, the stub pays for 36. It is stamped: looks short $43.75.">
+      <div aria-hidden="true">
+        <div class="stub">
+          <div class="paper">
+            <div class="paper-top"><strong>Your pay stub</strong><span>EXAMPLE</span></div>
+            <div class="row head"><span></span><span>YOU</span><span>STUB</span></div>
+            <div class="row fill f1"><span>Hours</span><span>38.50</span><span class="short">36.00</span></div>
+            <div class="row fill f2"><span>Rate</span><span>$17.50</span><span>$17.50</span></div>
+            <div class="row total fill f3"><span>Pay</span><span>$673.75</span><span>$630.00</span></div>
+            <div class="stamp"><span>LOOKS SHORT</span><b>$43.75</b></div>
+          </div>
+          <div class="tear"></div>
+        </div>
+        <div class="chip chip-a"><i style="background:#c43636"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>2.5 hours missing</b><small>38.5 worked, 36 paid</small></div></div>
+        <div class="chip chip-b"><i style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><div><b>Ask payroll</b><small>A polite note, ready to send</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="features">
+  <div class="in">
+    <p class="eyebrow">Features</p>
+    <h2>Make sure every hour is paid.</h2>
+    <div class="grid">
+      <div class="card"><h3>Check my paycheck</h3><p>A photo or PDF of your pay stub, compared with your hours.</p></div>
+      <div class="card"><h3>Did they fix it?</h3><p>Keeps track of a gap until it's paid back.</p></div>
+      <div class="card"><h3>Workplace reminders</h3><p>"Clock in?" when you arrive at work, if you turn it on.</p></div>
+      <div class="card"><h3>Time cards</h3><p>Your hours, ready to share with payroll.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="in">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. One clear answer.</h2>
+    <div class="grid">
+      <div class="card"><p class="step">STEP 1</p><h3>Your job</h3><p>Add your pay rate and how often you're paid.</p></div>
+      <div class="card"><p class="step">STEP 2</p><h3>Your hours</h3><p>Punch in and out, or bring in hours you already have.</p></div>
+      <div class="card"><p class="step">STEP 3</p><h3>Your pay stub</h3><p>Take a photo or choose a PDF. See if it matches, or the gap in dollars.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="privacy">
+  <div class="in">
+    <p class="eyebrow">Privacy</p>
+    <h2>Your pay is your business.</h2>
+    <p class="sub">Your hours and pay are kept on your phone and in your own iCloud. We can't see them, and nothing goes to your employer unless you send it. No ads, no account. <a href="/gotpaid/privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="in">
+    <p class="eyebrow">Pricing</p>
+    <h2>Free to start. Pro when you need it.</h2>
+    <div class="grid">
+      <div class="card"><h3>Free</h3><div class="price">$0</div>
+        <ul><li>All your jobs and hours</li><li>One paycheck check a month</li><li>Backup in your own iCloud</li></ul></div>
+      <div class="card"><h3>Pro Monthly</h3><div class="price">$2.99 <small>a month</small></div>
+        <ul><li>Unlimited paycheck checks</li><li>Take-home forecasts</li><li>Daily overtime and extra pay</li><li>Widgets</li></ul></div>
+      <div class="card best"><span class="flag">BEST VALUE</span><h3>Pro Yearly</h3><div class="price">$19.99 <small>a year</small></div>
+        <ul><li>Everything in Pro Monthly</li><li>About $1.67 a month</li></ul></div>
+    </div>
+    <p class="fine">US prices. Your App Store shows the price in your country. Subscriptions renew automatically until you cancel.</p>
+  </div>
+</section>
+
+<section class="block alt" id="faq">
+  <div class="in">
+    <p class="eyebrow">FAQ</p>
+    <h2>Good to know</h2>
+    <details open><summary>Does a gap mean my employer did something wrong?</summary><p>Not always. It may be a different pay period, rounding or an unpaid break. The app shows the numbers so you can ask payroll. Results are estimates, not legal or tax advice.</p></details>
+    <details><summary>Who can see my hours and pay?</summary><p>Only you, and anyone you choose to share them with. Your pay stub is read on your phone and isn't saved.</p></details>
+    <details><summary>How do I cancel Pro?</summary><p>On your iPhone, open Settings, tap your name, then Subscriptions. Pro stays on until the end of the period you paid for.</p></details>
+    <details><summary>How do I get Pro back on a new phone?</summary><p>Open Got Paid? Pro in the app and tap Restore purchases, using the same Apple Account.</p></details>
+    <details><summary>How do I move my hours to a new phone?</summary><p>Use the same iCloud account with iCloud on for Got Paid?, or save a backup file and restore it on the new phone.</p></details>
+    <details><summary>How do I delete my data?</summary><p>In the app, open the Jobs tab and tap Delete all my data.</p></details>
+  </div>
+</section>
+
+<section class="block help" id="support">
+  <div class="in">
+    <h2>Need <span class="grad">help?</span></h2>
+    <p class="sub">Write to us and we'll help you. Please don't send a pay stub unless you've covered your personal details.</p>
+    <a class="btn btn-line" href="mailto:support@majasam.com?subject=Got%20Paid%3F%20help">support@majasam.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <ul>
+    <li><a href="/gotpaid/privacy/">Privacy Policy</a></li>
+    <li><a href="/gotpaid/terms/">Terms of Use</a></li>
+    <li><a href="/">MajaSam app</a></li>
+  </ul>
+  <p>© 2026 MajaSam LLC</p>
+</footer>
+
+<script>
+  // Fill in and stamp the stub once, when it comes into view. Left finished with Reduce Motion on.
+  (function () {
+    var stage = document.querySelector('.stage');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stage.classList.add('wait');
+    var seen = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      seen.disconnect();
+      stage.classList.replace('wait', 'go');
+    }, { threshold: 0.45 });
+    seen.observe(stage);
+  })();
+</script>
+
+</body>
+</html>
