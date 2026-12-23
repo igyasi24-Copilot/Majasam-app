@@ -111,6 +111,27 @@
     .best { border-color: #4f94ff; }
     .best .flag { position: absolute; top: -12px; left: 20px; background: var(--fill); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 3px 12px; border-radius: 999px; }
     .fine { font-size: 13px; color: var(--sub); margin-top: 18px; }
+
+    /* Screenshots: one big phone and name tiles, like the MajaSam page. */
+    .gallery { display: grid; grid-template-columns: 280px minmax(0, 540px); gap: 64px; align-items: center; justify-content: center; margin-top: 40px; }
+    .phone { position: relative; width: 280px; padding: 7px; border-radius: 50px; background: linear-gradient(165deg, #9fb4d8 0%, #56698f 14%, #28344f 38%, #4a5c82 58%, #7288b2 76%, #2d3a58 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.65), 0 40px 90px rgba(0,0,0,.6), 0 0 90px rgba(47,123,255,.18); }
+    .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 43px; background: #000; transition: opacity .2s ease; }
+    .phone img.swap { opacity: 0; }
+    .phone::after { content: ''; position: absolute; top: 17px; left: 50%; transform: translateX(-50%); width: 82px; height: 24px; border-radius: 12px; background: #000; }
+    .shot-text { min-height: 88px; margin-bottom: 22px; }
+    .shot-text h3 { font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 1.3; margin-bottom: 6px; }
+    .shot-text p { font-size: 15px; color: var(--sub); }
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tile { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: rgba(255,255,255,.03); color: var(--sub); font: 700 14px/1.4 'Sora', system-ui, sans-serif; text-align: left; cursor: pointer; }
+    .tile span { font-size: 12px; font-weight: 800; color: #8b95aa; width: 20px; flex-shrink: 0; }
+    .tile:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .tile[aria-pressed="true"] { border-color: #4f94ff; background: rgba(79,148,255,.13); color: var(--text); }
+    .tile[aria-pressed="true"] span { color: var(--blue); }
+
+    .watch { display: grid; grid-template-columns: minmax(0, 460px) 300px; gap: 72px; align-items: center; justify-content: center; }
+    .watch video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--border); background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+
     details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
     summary { cursor: pointer; padding: 16px 20px; font-size: 15px; font-weight: 600; }
     details p { padding: 0 20px 18px; font-size: 14.5px; color: var(--sub); }
@@ -128,10 +149,23 @@
       .ctas { justify-content: center; }
       .pills li { text-align: left; }
       .links { display: none; }
+      .gallery { gap: 44px; }
+      .watch { gap: 44px; }
       .chip-a { left: -4px; } .chip-b { right: -4px; }
       section.block { padding: 56px 20px; }
     }
+    @media (max-width: 760px) {
+      .gallery, .watch { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 28px; }
+      .gallery-side { width: 100%; max-width: 420px; }
+      .phone { order: 2; } /* names first, so the screen is in view when it changes */
+      .shot-text { text-align: center; min-height: 128px; margin-bottom: 14px; }
+      .tiles { gap: 8px; }
+      .tile { font-size: 13px; padding: 10px; gap: 6px; }
+      .watch { text-align: center; }
+      .watch video { max-width: 290px; }
+    }
     @media (max-width: 420px) {
+      .phone { width: 250px; }
       .paper { padding: 24px 18px 26px; font-size: 14.5px; }
       .row { grid-template-columns: 1fr 78px 78px; }
       .pills li { font-size: 12.5px; padding: 10px; }
@@ -145,6 +179,8 @@
   <ul class="links">
     <li><a href="#features">Features</a></li>
     <li><a href="#how">How it works</a></li>
+    <li><a href="#screenshots">Screenshots</a></li>
+    <li><a href="#video">Video</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#support">Support</a></li>
@@ -220,6 +256,36 @@
   </div>
 </section>
 
+<section class="block alt" id="screenshots">
+  <div class="in">
+    <p class="eyebrow">See the app</p>
+    <h2>Real screens from Got Paid?</h2>
+    <p class="sub">The job, hours and pay shown are examples.</p>
+    <div class="gallery">
+      <div class="phone"><img id="shot" src="/gotpaid/screenshots/check.jpg" width="840" height="1825" loading="lazy" alt="Pay stub check: 38.5 hours logged, 36 on the stub, looks short $43.75"></div>
+      <div class="gallery-side">
+        <div class="shot-text">
+          <h3 id="shot-title">Were you paid right?</h3>
+          <p id="shot-desc">Your pay stub next to your own hours, with any gap in dollars.</p>
+        </div>
+        <div class="tiles" id="tiles" role="group" aria-label="Choose a screenshot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="video">
+  <div class="in watch">
+    <div>
+      <p class="eyebrow">Watch</p>
+      <h2>See it catch a short paycheck.</h2>
+      <p class="sub">Add your pay stub. Got Paid? reads it, checks it against the hours you logged, and writes a polite note to payroll.</p>
+      <p class="fine">Real app screens with example numbers.</p>
+    </div>
+    <video src="/gotpaid/videos/paycheck-short.mp4" poster="/gotpaid/videos/paycheck-short.jpg" controls playsinline preload="none" aria-label="Got Paid? checks a pay stub against logged hours, with voice and on-screen captions"></video>
+  </div>
+</section>
+
 <section class="block alt" id="privacy">
   <div class="in">
     <p class="eyebrow">Privacy</p>
@@ -287,6 +353,48 @@
       stage.classList.replace('wait', 'go');
     }, { threshold: 0.45 });
     seen.observe(stage);
+  })();
+
+  // Screenshots: tap a name to see that screen. The picture changes only when it's ready, so it never flashes empty.
+  (function () {
+    var shots = [
+      ['check', 'Were you paid right?', 'Your pay stub next to your own hours, with any gap in dollars.', 'Pay stub check: 38.5 hours logged, 36 on the stub, looks short $43.75'],
+      ['missing-shift', 'Find the missing shift', 'See which shift may not have been counted, then ask payroll about it.', 'You may be owed about $43.75: the Tuesday, December 8 shift may not have been counted'],
+      ['where', 'See where your pay went', 'Take-home, taxes and deductions from one paycheck, line by line.', 'Where it went: $630 earned, split into take-home, taxes and deductions'],
+      ['fixed', 'Follow it until it\'s fixed', 'Ask payroll, then Got Paid? looks for the money on your next stub.', 'Did they fix it? Waiting, asked December 18, with They paid it and They explained buttons'],
+      ['clock', 'Watch your pay add up', 'Punch in with one tap and see what you have earned so far.', 'Today: on the clock for 5 hours 24 minutes, $94.70 earned so far'],
+      ['week', 'Your week in one tap', 'Same hours as usual? Say yes and the shifts are added.', 'Same hours this week? Yes, add these 3 shifts'],
+      ['lock', 'Right on your Lock Screen', 'See your shift and punch out without opening the app.', 'A shift running on the iPhone Lock Screen with a Punch out button'],
+      ['share', 'Share your pay stub', 'Send the PDF straight to Got Paid? from Mail, Files or your payroll app.', 'The iPhone share menu for a pay stub PDF, with Got Paid? in the list'],
+      ['pay', 'Know your next paycheck', 'An estimate of what will reach your bank, with Got Paid? Pro.', 'Your paychecks: the next paycheck is about $552.47'],
+      ['shifts', 'Every shift in one place', 'Add shifts yourself, copy last week, or add your schedule from a photo.', 'Your hours: coming shifts and this week with pay for each']
+    ];
+    var img = document.getElementById('shot'), title = document.getElementById('shot-title'), desc = document.getElementById('shot-desc'), wrap = document.getElementById('tiles'), now = 0, picked = false, inView = false, held = false;
+    var tiles = shots.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tile'; b.setAttribute('aria-pressed', i === 0);
+      b.innerHTML = '<span aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>'; b.appendChild(document.createTextNode(s[1]));
+      b.addEventListener('click', function () { picked = true; show(i); });
+      wrap.appendChild(b); return b;
+    });
+    function show(i) {
+      if (i === now) return;
+      now = i;
+      var s = shots[i], next = new Image();
+      tiles.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i); });
+      title.textContent = s[1]; desc.textContent = s[2];
+      img.classList.add('swap');
+      next.onload = next.onerror = function () { setTimeout(function () { if (now !== i) return; img.src = next.src; img.alt = s[3]; img.classList.remove('swap'); }, 180); };
+      next.src = '/gotpaid/screenshots/' + s[0] + '.jpg';
+    }
+    // Moves on by itself every 5 seconds while it's on screen. Waits while the mouse is over it, stops for good once
+    // someone picks a screen, and never starts with Reduce Motion on.
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.querySelector('.gallery');
+    new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; }, { threshold: 0.3 }).observe(box);
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+    box.addEventListener('pointerleave', function () { held = false; });
+    setInterval(function () { if (inView && !held && !picked && !document.hidden) show((now + 1) % shots.length); }, 5000);
   })();
 </script>
 
