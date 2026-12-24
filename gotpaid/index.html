@@ -38,7 +38,7 @@
     .logo:hover { text-decoration: none; }
     .logo img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
     .links { display: flex; gap: 26px; list-style: none; }
-    .links a { color: var(--sub); font-size: 14px; font-weight: 500; }
+    .links a { white-space: nowrap; color: var(--sub); font-size: 14px; font-weight: 500; }
     .links a:hover { color: var(--text); text-decoration: none; }
     .soon { background: var(--fill); color: #fff; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
 
@@ -132,6 +132,32 @@
     .watch { display: grid; grid-template-columns: minmax(0, 460px) 300px; gap: 72px; align-items: center; justify-content: center; }
     .watch video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--border); background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
 
+    /* Calculator: the form on the left, the same pay stub paper as the hero on the right. */
+    .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; margin-top: 32px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; align-items: end; }
+    .field label { display: block; font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 7px; }
+    .field label small { display: block; font-size: 12.5px; font-weight: 500; color: var(--sub); }
+    .field input { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #5b6684; background: var(--card); color: var(--text); font: 600 17px/1.3 'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+    .field input::placeholder { color: #8b95aa; font-weight: 400; }
+    .field input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .field input[aria-invalid="true"] { border-color: #ff8a80; }
+    .calc-err { color: #ff9d94; font-size: 14px; font-weight: 600; margin-top: 14px; }
+    .calc-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .calc-go button { border: 0; cursor: pointer; font-family: inherit; }
+    .calc-go .btn-line { border: 1.5px solid #3a425a; }
+    .calc-go button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .calc-out { scroll-margin-top: 84px; }
+    .calc-out .row { grid-template-columns: 1fr auto; gap: 12px; }
+    .calc-out .stamp.ok { color: #0b6b4a; border-color: #0b6b4a; }
+    .calc-out .stamp.more { color: #1b4fb8; border-color: #1b4fb8; }
+    .calc-out .stamp span:only-child { font-size: 24px; }
+    .calc-out .stamp.idle { color: #596173; border-color: #b9c0cd; border-style: dashed; }
+    .calc-out .stamp.idle span { font-size: 15px; letter-spacing: 1px; }
+    .calc-say { margin-top: 22px; }
+    .calc-say h3 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; line-height: 1.35; margin-bottom: 6px; }
+    .calc-say p, .calc-say li { font-size: 14.5px; color: var(--sub); }
+    .calc-say ul { margin: 8px 0 0 18px; }
+
     details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
     summary { cursor: pointer; padding: 16px 20px; font-size: 15px; font-weight: 600; }
     details p { padding: 0 20px 18px; font-size: 14.5px; color: var(--sub); }
@@ -141,6 +167,7 @@
     footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-bottom: 14px; }
     footer a { color: #c5ccd9; }
 
+    @media (max-width: 1040px) { .links { gap: 16px; } .links a { font-size: 13px; } }
     @media (max-width: 900px) {
       .hero { padding: 44px 20px 60px; }
       .hero-in { grid-template-columns: 1fr; gap: 28px; }
@@ -163,12 +190,14 @@
       .tile { font-size: 13px; padding: 10px; gap: 6px; }
       .watch { text-align: center; }
       .watch video { max-width: 290px; }
+      .calc { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     }
     @media (max-width: 420px) {
       .phone { width: 250px; }
       .paper { padding: 24px 18px 26px; font-size: 14.5px; }
       .row { grid-template-columns: 1fr 78px 78px; }
       .pills li { font-size: 12.5px; padding: 10px; }
+      .fields { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -177,6 +206,7 @@
 <nav aria-label="Main">
   <a class="logo" href="/gotpaid/"><img src="/gotpaid/icon.png" alt="" width="34" height="34">Got Paid?</a>
   <ul class="links">
+    <li><a href="#calculator">Calculator</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#screenshots">Screenshots</a></li>
@@ -226,6 +256,45 @@
         </div>
         <div class="chip chip-a"><i style="background:#c43636"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>2.5 hours missing</b><small>38.5 worked, 36 paid</small></div></div>
         <div class="chip chip-b"><i style="background:#2563eb"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><div><b>Ask payroll</b><small>A polite note, ready to send</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Works only on this page: the fields have no names and the form is never sent. -->
+<noscript><style>#calculator { display: none; }</style></noscript>
+<section class="block" id="calculator">
+  <div class="in">
+    <p class="eyebrow">Free paycheck calculator</p>
+    <h2>Is your paycheck short?</h2>
+    <p class="sub">You stayed late on Tuesday. Is it on your pay stub? Type four numbers and find out. Nothing you type is saved or sent.</p>
+    <div class="calc">
+      <form id="calc" novalidate autocomplete="off">
+        <div class="fields">
+          <div class="field"><label for="c-hours">Regular hours you worked <small>In the dates on your stub</small></label><input id="c-hours" type="text" inputmode="decimal" placeholder="38.5" aria-describedby="c-err"></div>
+          <div class="field"><label for="c-ot">Overtime hours <small>Optional, paid at 1.5 times</small></label><input id="c-ot" type="text" inputmode="decimal" placeholder="0" aria-describedby="c-err"></div>
+          <div class="field"><label for="c-rate">Your hourly rate <small>In dollars</small></label><input id="c-rate" type="text" inputmode="decimal" placeholder="17.50" aria-describedby="c-err"></div>
+          <div class="field"><label for="c-gross">Gross pay on your stub <small>Before taxes, not what reached your bank</small></label><input id="c-gross" type="text" inputmode="decimal" placeholder="630.00" aria-describedby="c-err"></div>
+        </div>
+        <p class="calc-err" id="c-err" role="alert" hidden></p>
+        <div class="calc-go">
+          <button class="btn btn-main" type="submit">Check my paycheck</button>
+          <button class="btn btn-line" type="button" id="c-try">Try an example</button>
+        </div>
+        <p class="fine">An estimate for hourly pay, not legal or tax advice. Overtime rules differ by place and job. Tips, bonuses and shift extras aren't included.</p>
+      </form>
+      <div class="calc-out" id="c-out">
+        <div class="stub" style="transform:none">
+          <div class="paper">
+            <div class="paper-top"><strong>Your check</strong><span>ESTIMATE</span></div>
+            <div class="row"><span>Your hours come to</span><span id="c-exp">$ --</span></div>
+            <div class="row"><span>Your stub says</span><span id="c-paid">$ --</span></div>
+            <div class="row total"><span>Difference</span><span id="c-diff">$ --</span></div>
+            <div class="stamp idle" id="c-stamp"><span>FILL IN YOUR NUMBERS</span></div>
+          </div>
+          <div class="tear"></div>
+        </div>
+        <div class="calc-say" id="c-say" role="status"></div>
       </div>
     </div>
   </div>
@@ -353,6 +422,70 @@
       stage.classList.replace('wait', 'go');
     }, { threshold: 0.45 });
     seen.observe(stage);
+  })();
+
+  // Paycheck calculator. Same rule as the app: within a dollar counts as a match.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var f = { hours: $('c-hours'), ot: $('c-ot'), rate: $('c-rate'), gross: $('c-gross') }, checked = false;
+    // Reads "1,234.50", "$17.50", "17,50" and, for hours, "38:30". Returns NaN for anything else.
+    function num(text, time) {
+      var t = text.replace(/[$\s]/g, ''), m = time && t.match(/^(\d{1,3}):([0-5]\d)$/);
+      if (m) return +m[1] + m[2] / 60;
+      if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '');
+      else if (/^\d*,\d{1,2}$/.test(t)) t = t.replace(',', '.');
+      return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+    }
+    function money(cents) { return '$' + (Math.abs(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function stamp(cls, title, amount) {
+      var s = $('c-stamp'); s.className = 'stamp ' + cls; s.textContent = '';
+      var a = document.createElement('span'); a.textContent = title; s.appendChild(a);
+      if (amount) { var b = document.createElement('b'); b.textContent = amount; s.appendChild(b); }
+    }
+    function say(title, text, list) {
+      var box = $('c-say'); box.textContent = '';
+      if (!title) return;
+      var h = document.createElement('h3'); h.textContent = title; box.appendChild(h);
+      var p = document.createElement('p'); p.textContent = text; box.appendChild(p);
+      if (!list) return;
+      var ul = document.createElement('ul');
+      list.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+    function clear() {
+      checked = false; $('c-exp').textContent = $('c-paid').textContent = $('c-diff').textContent = '$ --';
+      $('c-diff').className = ''; stamp('idle', 'FILL IN YOUR NUMBERS'); say();
+    }
+    function fail(input, msg) { clear(); input.setAttribute('aria-invalid', 'true'); $('c-err').textContent = msg; $('c-err').hidden = false; input.focus(); }
+    function calm() { $('c-err').hidden = true; Object.keys(f).forEach(function (k) { f[k].removeAttribute('aria-invalid'); }); }
+    function check() {
+      calm();
+      var hours = num(f.hours.value, true), ot = f.ot.value.trim() ? num(f.ot.value, true) : 0, rate = num(f.rate.value), gross = num(f.gross.value);
+      if (!(hours <= 744)) return fail(f.hours, 'Add the regular hours you worked, like 38.5 or 38:30.');
+      if (!(ot <= 744)) return fail(f.ot, 'Overtime hours should be a number, like 4 or 4:30. Leave it empty if you had none.');
+      if (hours + ot === 0) return fail(f.hours, 'Add the hours you worked.');
+      if (!(rate > 0 && rate <= 10000)) return fail(f.rate, 'Add your hourly rate, like 17.50.');
+      if (!(gross <= 10000000)) return fail(f.gross, 'Add the gross pay on your stub, like 630.00.');
+      var expected = Math.round((hours + ot * 1.5) * rate * 100), paid = Math.round(gross * 100), gap = expected - paid;
+      checked = true;
+      $('c-exp').textContent = money(expected); $('c-paid').textContent = money(paid); $('c-diff').textContent = (gap > 0 ? '-' : gap < 0 ? '+' : '') + money(gap);
+      $('c-diff').className = gap > 100 ? 'short' : '';
+      if (Math.abs(gap) <= 100) {
+        stamp('ok', 'MATCHES \u2713');
+        say('Your pay lines up with your hours.', gap ? 'The difference is a dollar or less, which is usually rounding.' : 'The numbers match exactly.');
+      } else if (gap > 0) {
+        var h = gap / 100 / rate, about = h >= 0.1 ? 'That is about ' + h.toFixed(1).replace(/\.0$/, '') + (h.toFixed(1) === '1.0' ? ' hour' : ' hours') + ' at your regular rate. ' : '';
+        stamp('', 'LOOKS SHORT', money(gap));
+        say('You may be owed about ' + money(gap) + '.', about + 'Before you ask payroll, check these:', ['Did you type gross pay, not take-home pay?', 'Do your hours cover the same dates as the stub?', 'Were any breaks unpaid?']);
+      } else {
+        stamp('more', 'STUB HIGHER', money(gap));
+        say('Your stub shows ' + money(gap) + ' more.', 'It may be tips, a bonus, overtime or holiday pay. Or an hour you forgot to count.');
+      }
+      if (matchMedia('(max-width: 760px)').matches) $('c-out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    $('calc').addEventListener('submit', function (e) { e.preventDefault(); check(); });
+    $('calc').addEventListener('input', function () { calm(); if (checked) clear(); }); // an old answer never sits next to new numbers
+    $('c-try').addEventListener('click', function () { f.hours.value = '38.5'; f.ot.value = ''; f.rate.value = '17.50'; f.gross.value = '630.00'; check(); });
   })();
 
   // Screenshots: tap a name to see that screen. The picture changes only when it's ready, so it never flashes empty.
