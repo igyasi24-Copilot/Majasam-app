@@ -95,10 +95,16 @@
       display: none; background: none; border: none; cursor: pointer;
       color: var(--text); padding: 4px;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 1000px) {
       .nav-links { display: none; }
       .nav-cta { display: none; }
-      .nav-mobile-toggle { display: flex; }
+      .nav-mobile-toggle { display: flex; padding: 11px; margin-right: -11px; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        position: absolute; top: 64px; left: 0; right: 0; padding: 8px 24px 16px;
+        background: #0D1122; border-bottom: 1px solid var(--border); box-shadow: 0 24px 40px rgba(0,0,0,.45);
+      }
+      .nav-links.open a { display: block; padding: 12px 0; font-size: 16px; color: var(--text); }
     }
 
     /* ─── HERO (Nov 14, 2026: two columns, bright) ─── */
@@ -291,6 +297,58 @@
     }
     .feature-icon.red-icon    { background: rgba(255,77,77,.12); }
     .feature-icon.purple-icon { background: rgba(138,92,255,.12); }
+
+    .feature-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feature-grid.three .feature-card { padding: 28px; }
+    .feature-grid.three h3 { font-size: 18px; }
+    .feature-grid.three p { font-size: 14.5px; }
+    .more-features { margin-top: 28px; }
+    .more-features summary {
+      display: block; width: max-content; max-width: 100%; margin: 0 auto; cursor: pointer; list-style: none;
+      padding: 13px 24px; border: 1.5px solid #3a425a; border-radius: 14px;
+      font-size: 15px; font-weight: 700; text-align: center;
+    }
+    .more-features summary::-webkit-details-marker { display: none; }
+    .more-features summary:hover { border-color: var(--gold); }
+    .more-features summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .more-features .less, .more-features[open] .all { display: none; }
+    .more-features[open] .less { display: inline; }
+    .more-features .feature-grid { margin-top: 28px; }
+
+    /* ─── RETURN DATE CALCULATOR ──────────────────── */
+    #return-date, #features { scroll-margin-top: 64px; }
+    .rd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; }
+    .rd label, .rd legend { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .rd small { display: block; font-size: 12.5px; font-weight: 500; color: #a3adc0; }
+    .rd input {
+      -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 52px; padding: 12px 14px;
+      border-radius: 12px; border: 1.5px solid #5b6684; background: #10152a; color: var(--text); color-scheme: dark;
+      font: 600 17px/1.4 'Sora', system-ui, sans-serif; text-align: left;
+    }
+    .rd input::-webkit-date-and-time-value { text-align: left; }
+    .rd input:focus-visible, .rd-days button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .rd-field + .rd-field { margin-top: 22px; }
+    .rd-days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .rd-days button {
+      min-width: 58px; min-height: 44px; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid #3a425a; background: rgba(255,255,255,.03); color: var(--text); font: 700 15px 'Sora', system-ui, sans-serif;
+    }
+    .rd-days button[aria-pressed="true"] { border-color: var(--gold); background: rgba(245,166,35,.16); color: var(--gold2); }
+    .rd-note { font-size: 13px; color: #a3adc0; margin-top: 20px; }
+    .rd-ticket { --rd: #34D399; border: 1.5px solid var(--rd); border-radius: 20px; padding: 28px; background: color-mix(in srgb, var(--rd) 9%, #0D1122); }
+    .rd-ticket.soon { --rd: #F5A623; } .rd-ticket.late { --rd: #FF7A7A; } .rd-ticket.none { --rd: #5b6684; }
+    .rd-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--rd); }
+    .rd-ticket.none .rd-label { color: #a3adc0; }
+    .rd-date { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.6px; line-height: 1.25; margin: 6px 0 10px; }
+    .rd-left { font-size: 16px; font-weight: 700; color: var(--rd); }
+    .rd-ticket.none .rd-left { color: var(--text); }
+    .rd-tip { font-size: 14px; color: #b9c1d1; margin-top: 8px; }
+    .rd-app { margin-top: 18px; font-size: 14px; color: #a3adc0; }
+    .rd-app a { font-weight: 700; }
+    @media (max-width: 760px) {
+      .rd { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .feature-grid.three { grid-template-columns: minmax(0, 1fr); }
+    }
 
     /* ─── TRUST STRIP ────────────────────────────────── */
     .trust-strip {
@@ -809,7 +867,8 @@
     <img class="nav-logo-icon" src="apple-touch-icon.png" alt="">
     MajaSam
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#return-date">Return dates</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#screenshots">Screenshots</a></li>
     <li><a href="#videos">Videos</a></li>
@@ -818,7 +877,7 @@
     <li><a href="#faq">FAQ</a></li>
   </ul>
   <a href="https://apps.apple.com/app/majasam/id6811484480" class="nav-cta">Download</a>
-  <button class="nav-mobile-toggle" aria-label="Menu">
+  <button class="nav-mobile-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
       <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
       <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
@@ -873,6 +932,42 @@
   </div>
 </section>
 
+<!-- ── RETURN DATE CALCULATOR ─────────────────────── -->
+<!-- Works only on this page: nothing typed here is saved or sent. -->
+<noscript><style>#return-date { display: none; }</style></noscript>
+<section class="section" id="return-date">
+  <div class="section-inner">
+    <p class="eyebrow">Free return date calculator</p>
+    <h2 class="section-heading">When is my last day to return it?</h2>
+    <p class="section-sub" style="margin-bottom:32px;">The box is still in the hall. Is there still time? Pick a date and find out. Nothing you type is saved or sent.</p>
+    <div class="rd">
+      <div>
+        <div class="rd-field">
+          <label for="rd-date">When did you buy it? <small>Some stores count from the day it arrived</small></label>
+          <input type="date" id="rd-date" min="2000-01-01" max="2099-12-31">
+        </div>
+        <div class="rd-field">
+          <label for="rd-days">How many days to return it? <small>Look on your receipt or the store's website</small></label>
+          <input type="text" id="rd-days" inputmode="numeric" maxlength="4" value="30" autocomplete="off">
+          <div class="rd-days" role="group" aria-label="Common return times in days">
+            <button type="button">14</button><button type="button">15</button><button type="button">30</button><button type="button">60</button><button type="button">90</button>
+          </div>
+        </div>
+        <p class="rd-note">An estimate. Stores can count days differently, and some items have shorter times or can't be returned. Holiday gift? Many stores allow extra time, so check before you give up.</p>
+      </div>
+      <div>
+        <div class="rd-ticket none" id="rd-ticket" role="status">
+          <p class="rd-label" id="rd-label">LAST DAY TO RETURN</p>
+          <p class="rd-date" id="rd-out">Pick a date</p>
+          <p class="rd-left" id="rd-left"></p>
+          <p class="rd-tip" id="rd-tip"></p>
+        </div>
+        <p class="rd-app">Don't want to do this for every receipt? MajaSam keeps the date and reminds you before it passes. Free for up to 5 purchases. <a href="https://apps.apple.com/app/majasam/id6811484480">Get MajaSam for iPhone</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── EVERYTHING, AT A GLANCE (cards that slide by) ── -->
 <section class="mq-section" aria-label="Everything MajaSam does">
   <div class="section-inner">
@@ -891,20 +986,10 @@
 <section class="section" id="features">
   <div class="section-inner">
     <p class="eyebrow reveal">What's included</p>
-    <h2 class="section-heading reveal">Everything you need to protect every purchase.</h2>
-    <p class="section-sub reveal">From safety recalls to price drops — MajaSam catches what you'd never think to check.</p>
+    <h2 class="section-heading reveal">Returns, warranties and recalls, watched for you.</h2>
+    <p class="section-sub reveal">Three things that are easy to miss. MajaSam keeps track of them, so you don't have to.</p>
 
-    <div class="feature-grid">
-      <div class="feature-card recall-card reveal">
-        <div class="feature-icon red-icon">🚨</div>
-        <h3>Safety Recall Alerts</h3>
-        <p>Automatically checks every purchase against the CPSC database. If your product is recalled for a fire or safety hazard, you know immediately — with the full recall notice and what to do.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🏷️</div>
-        <h3>Price Match Tracking</h3>
-        <p>Detects when a retailer drops the price after your purchase. Surfaces the price match window and guides you through requesting a refund before the window closes.</p>
-      </div>
+    <div class="feature-grid three">
       <div class="feature-card reveal">
         <div class="feature-icon">⏱️</div>
         <h3>Return Window Tracking</h3>
@@ -914,6 +999,20 @@
         <div class="feature-icon">🛡️</div>
         <h3>Warranty Management</h3>
         <p>Log warranty dates and get notified before coverage expires. Know exactly what's still protected and when to act.</p>
+      </div>
+      <div class="feature-card recall-card reveal">
+        <div class="feature-icon red-icon">🚨</div>
+        <h3>Safety Recall Alerts</h3>
+        <p>Automatically checks every purchase against the CPSC database. If your product is recalled for a fire or safety hazard, you know immediately — with the full recall notice and what to do.</p>
+      </div>
+    </div>
+    <details class="more-features">
+      <summary><span class="all">See all 19 other features</span><span class="less">Show fewer</span></summary>
+      <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏷️</div>
+        <h3>Price Match Tracking</h3>
+        <p>Detects when a retailer drops the price after your purchase. Surfaces the price match window and guides you through requesting a refund before the window closes.</p>
       </div>
       <div class="feature-card reveal">
         <div class="feature-icon">📧</div>
@@ -1005,7 +1104,8 @@
         <h3>Your Own Backup File</h3>
         <p>Save a backup file of everything on your phone, locked with a password you choose, and restore it on a new phone. It's made on your phone and isn't sent to us.</p>
       </div>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1455,6 +1555,46 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Phone menu
+  (function () {
+    const btn = document.querySelector('.nav-mobile-toggle'), menu = document.getElementById('nav-links');
+    const set = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', e => { if (!e.target.closest('nav')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+  })();
+
+  // Return date calculator. Same rule as the app: the day you bought it plus the store's days.
+  (function () {
+    const $ = id => document.getElementById(id), DAY = 86400000;
+    const date = $('rd-date'), days = $('rd-days'), chips = [...document.querySelectorAll('.rd-days button')];
+    // Whole days in UTC, so a clock change never moves the answer by a day.
+    const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+    const n = (x, w) => x + ' ' + w + (x === 1 ? '' : 's');
+    function show(cls, label, out, left, tip) {
+      $('rd-ticket').className = 'rd-ticket ' + cls;
+      $('rd-label').textContent = label; $('rd-out').textContent = out; $('rd-left').textContent = left; $('rd-tip').textContent = tip;
+    }
+    function update() {
+      const raw = days.value.trim(), count = /^\d{1,4}$/.test(raw) ? +raw : 0, m = date.value.match(/^(\d{4})-(\d\d)-(\d\d)$/);
+      chips.forEach(c => c.setAttribute('aria-pressed', +c.textContent === count));
+      if (!m || +m[1] < 2000 || +m[1] > 2099) return show('none', 'LAST DAY TO RETURN', 'Pick a date', '', 'Choose the day you bought it.');
+      if (!count) return show('none', 'LAST DAY TO RETURN', 'Add the days', '', 'Type how many days the store gives you, like 30.');
+      const end = Date.UTC(+m[1], m[2] - 1, +m[3]) + count * DAY, left = Math.round((end - today()) / DAY);
+      const text = new Date(end).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      if (left < 0) show('late', 'THE LAST DAY WAS', text, n(-left, 'day') + ' ago', 'Ask anyway. Some stores still offer store credit or an exchange. If it is broken, check the warranty.');
+      else if (left === 0) show('soon', 'LAST DAY TO RETURN', text, 'That is today', 'Take the item and the receipt, and check what time the store closes.');
+      else if (left <= 3) show('soon', 'LAST DAY TO RETURN', text, 'Only ' + n(left, 'day') + ' left', 'Go soon. Returning by mail? Ask if it has to be sent or received by this date.');
+      else show('', 'LAST DAY TO RETURN', text, n(left, 'day') + ' left', 'Keep the box, the tags and the receipt until you decide.');
+    }
+    const t = new Date(today()).toISOString().slice(0, 10);
+    if (!date.value) date.value = t;
+    date.addEventListener('input', update); days.addEventListener('input', update);
+    chips.forEach(c => c.addEventListener('click', () => { days.value = c.textContent; update(); }));
+    update();
+  })();
 
   // Screenshot gallery — big phone left, thumbnail strip right, auto-advances
   const slides = [
